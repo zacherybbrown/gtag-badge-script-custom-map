@@ -1,0 +1,16 @@
+badge = GameObject.findGameObject("Badge")
+badges = {}
+for i = 1, 10 do
+    badges[i] = badge:clone()
+end
+
+function tick()
+    for i = 1, #badges do
+        if Players[i] == nil then
+            badges[i].position = Vec3.new(0, 200, 0)
+        else
+            badges[i].position = Players[i].bodyPosition
+            badges[i].rotation = Quat.fromEuler(0, Players[i].headRotation:euler().y, 0)
+        end
+    end
+end
